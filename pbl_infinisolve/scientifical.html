@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Scientific Calculator</title>
+    <link rel="stylesheet" href="scientfical.css">
+</head>
+<body>
+    <!-- Added Navbar -->
+    <header>
+        <nav>
+            <div class="navbar">
+                <ul class="nav">
+                    <li><img class="logo" src="tlogo1.png" width="300px" height="80"></li>
+                    <li class="heading">
+                        InfiniSolve - Scientific Calculator
+                    </li>
+                    <li class="space">
+                        <div class="dropdown">
+                            <button class="butt" onclick="toggleDropdown()">Math tools</button>
+                            <div class="dropdown-content" id="mathDropdown">
+                                <a href="basiccal.html">Basic Calculator</a>
+                                <a href="scientifical.html">Scientific Calculator</a>
+                                <a href="equatcal.html">Equation Evaluator</a>
+                                <a href="unitconvertor.html">Unit Conversion</a>
+                                <a href="bank.html">Bank Utility</a>
+                                <a href="medical_calculator.html">Medical Utility</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Added Slogan -->
+        <div class="slogan">
+            <i>"Advanced calculations made simple"</i>
+        </div>
+
+        <!-- Calculator Container -->
+        <div class="calculator">
+            <div class="calculator-left">
+                <div class="display-container">
+                    <div id="history"></div>
+                    <input type="text" id="display" readonly>
+                </div>
+
+                <div class="buttons standard-mode">
+                    <!-- Add brackets and backspace row -->
+                    <button class="function" onclick="appendToDisplay('(')">(</button>
+                    <button class="function" onclick="appendToDisplay(')')">)</button>
+                    <button class="function" onclick="backspace()">⌫</button>
+                    <button class="clear" onclick="clearDisplay()">C</button>
+
+                    <!-- Numbers and Basic Operators -->
+                    <button onclick="appendToDisplay('7')">7</button>
+                    <button onclick="appendToDisplay('8')">8</button>
+                    <button onclick="appendToDisplay('9')">9</button>
+                    <button class="operator" onclick="appendToDisplay('/')">/</button>
+
+                    <button onclick="appendToDisplay('4')">4</button>
+                    <button onclick="appendToDisplay('5')">5</button>
+                    <button onclick="appendToDisplay('6')">6</button>
+                    <button class="operator" onclick="appendToDisplay('*')">×</button>
+
+                    <button onclick="appendToDisplay('1')">1</button>
+                    <button onclick="appendToDisplay('2')">2</button>
+                    <button onclick="appendToDisplay('3')">3</button>
+                    <button class="operator" onclick="appendToDisplay('-')">−</button>
+
+                    <button onclick="appendToDisplay('0')">0</button>
+                    <button onclick="appendToDisplay('.')">.</button>
+                    <button class="equal" onclick="calculateResult()">=</button>
+                    <button class="operator" onclick="appendToDisplay('+')">+</button>
+
+                    <!-- Memory Functions -->
+                    <button class="memory" onclick="memoryStore()">MS</button>
+                    <button class="memory" onclick="memoryRecall()">MR</button>
+                    <button class="memory" onclick="memoryClear()">MC</button>
+                    <button class="memory" onclick="memoryAdd()">M+</button>
+                </div>
+            </div>
+
+            <div class="calculator-right">
+                <div class="mode-switch">
+                    <button onclick="switchMode('standard')" class="mode-btn active">Standard</button>
+                    <button onclick="switchMode('matrix')" class="mode-btn">Matrix</button>
+                </div>
+
+                <div class="scientific-functions">
+                    <!-- Add mode toggle button at the top -->
+                    <button class="function" id="angleMode" onclick="toggleAngleMode()">DEG</button>
+                    
+                    <!-- Trigonometric Functions -->
+                    <button class="function" onclick="appendTrig('sin')">sin</button>
+                    <button class="function" onclick="appendTrig('cos')">cos</button>
+                    <button class="function" onclick="appendTrig('tan')">tan</button>
+                    <button class="function" onclick="appendToDisplay('log(')">log</button>
+
+                    <!-- Inverse Trigonometric Functions -->
+                    <button class="function" onclick="appendTrig('asin')">sin⁻¹</button>
+                    <button class="function" onclick="appendTrig('acos')">cos⁻¹</button>
+                    <button class="function" onclick="appendTrig('atan')">tan⁻¹</button>
+                    <button class="function" onclick="appendToDisplay('sqrt(')">√</button>
+
+                    <button class="function" onclick="appendPower()">xʸ</button>
+                    <button class="function" onclick="appendToDisplay('π')">π</button>
+                    <button class="function" onclick="appendToDisplay('e')">e</button>
+                    <button class="function" onclick="calculate('factorial')">n!</button>
+
+                    <button class="function" onclick="appendToDisplay('Math.abs(')">|x|</button>
+                    <button class="function" onclick="toggleSign()">±</button>
+                    <button class="clear" onclick="clearDisplay()">C</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Matrix Calculator Mode -->
+        <div class="matrix-calculator" style="display: none;">
+            <div class="matrix-container">
+                <!-- First Matrix Section -->
+                <div class="matrix-section">
+                    <h3>Matrix 1</h3>
+                    <div class="matrix-size">
+                        <input type="number" id="matrix1-rows" placeholder="Rows" min="1" max="3">
+                        <input type="number" id="matrix1-cols" placeholder="Cols" min="1" max="3">
+                    </div>
+                    <div id="matrix1-inputs" class="matrix-grid"></div>
+                </div>
+
+                <!-- Operation Selection -->
+                <div class="matrix-operation-section">
+                    <h3>Operation</h3>
+                    <select id="matrix-operation" style="display: block; margin-top: 10px;">
+                        <option value="multiply">×</option>
+                        <option value="add">+</option>
+                        <option value="subtract">-</option>
+                    </select>
+                </div>
+
+                <!-- Second Matrix Section -->
+                <div class="matrix-section">
+                    <h3>Matrix 2</h3>
+                    <div class="matrix-size">
+                        <input type="number" id="matrix2-rows" placeholder="Rows" min="1" max="3">
+                        <input type="number" id="matrix2-cols" placeholder="Cols" min="1" max="3">
+                    </div>
+                    <div id="matrix2-inputs" class="matrix-grid"></div>
+                </div>
+            </div>
+
+            <!-- Calculate Button and Result Section -->
+            <div class="matrix-result-section">
+                <button onclick="calculateMatrix()" class="calculate-matrix-btn">Calculate</button>
+                <div id="matrix-result" class="matrix-grid"></div>
+                <button onclick="switchMode('standard')" class="mode-btn" style="margin-top: 10px;">Back to Standard</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About InfiniSolve</h3>
+                <p>Your trusted website for all mathematical calculations. Making complex calculations simple and accessible for everyone.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="basiccal.html">Basic Calculator</a></li>
+                    <li><a href="scientifical.html">Scientific Calculator</a></li>
+                    <li><a href="equatcal.html">Equation Evaluator</a></li>
+                    <li><a href="unitconvertor.html">Unit Conversion</a></li>
+                    <li><a href="bank.html">Bank Utility</a></li>
+                    <li><a href="medical_calculator.html">Medical Utility</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@infinisolve.com</p>
+                <p>Phone: 0000000000</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 InfiniSolve. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="scientificscript.js"></script>
+    <script>
+        function toggleDropdown() {
+            document.getElementById("mathDropdown").classList.toggle("show");
+        }
+
+        // Close the dropdown if the user clicks outside of it
+        window.onclick = function(event) {
+            if (!event.target.matches('.butt')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

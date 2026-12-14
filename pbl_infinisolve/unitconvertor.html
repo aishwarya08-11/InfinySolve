@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter - InfiniSolve</title>
+
+    <link rel="stylesheet" href="unitconvertor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img class="logo" src="tlogo1.png" alt="InfiniSolve Logo">
+            </a>
+            <div class="nav-title">
+                <h1 class="heading">InfiniSolve - Unit Converter</h1>
+            </div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="nav-menu">
+                <div class="dropdown">
+                    <button class="butt" id="mathToolsBtn">Math tools</button>
+                    <div class="dropdown-content" id="mathDropdown">
+                        <a href="basiccal.html">Basic Calculator</a>
+                        <a href="scientifical.html">Scientific Calculator</a>
+                        <a href="equatcal.html">Equation Evaluator</a>
+                        <a href="unitconvertor.html">Unit Conversion</a>
+                        <a href="bank.html">Bank Utility</a>
+                        <a href="medical_calculator.html">Medical Utility</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="slogan">
+        <i>"Your one-stop shop for all things math;<br>Empowering you to be a math whizz"</i>
+    </div>
+
+    <main>
+        <div class="converter-container">
+            <div class="conversion-card">
+                <div class="conversion-type-selector">
+                    <label for="conversionType">Select Conversion Type</label>
+                    <select id="conversionType">
+                        <option value="length">Length</option>
+                        <option value="area">Area</option>
+                        <option value="volume">Volume</option>
+                        <option value="weight">Weight</option>
+                        <option value="temperature">Temperature</option>
+                        <option value="currency">Currency</option>
+                        <option value="liquids">Liquid Volume</option>
+                        <option value="electric">Electric Current</option>
+                        <option value="time">Time</option>
+                        <option value="substance">Amount of Substance</option>
+                    </select>
+                </div>
+
+                <div class="conversion-inputs">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="fromUnit">From Unit</label>
+                            <div class="search-box">
+                                <input type="text" id="fromSearch" placeholder="Search unit..." style="display: none;">
+                            </div>
+                            <select id="fromUnit"></select>
+                            <div class="error-message" id="fromError"></div>
+                        </div>
+
+                        <div class="swap-button">
+                            <button onclick="swapUnits()" aria-label="Swap units">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="toUnit">To Unit</label>
+                            <div class="search-box">
+                                <input type="text" id="toSearch" placeholder="Search unit..." style="display: none;">
+                            </div>
+                            <select id="toUnit"></select>
+                            <div class="error-message" id="toError"></div>
+                        </div>
+                    </div>
+
+                    <div class="input-group value-container">
+                        <label for="value">Enter Value</label>
+                        <div class="value-input">
+                            <input type="number" id="value" placeholder="Enter a number" step="any">
+                            <button class="clear-btn" onclick="clearValue()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conversion-actions">
+                    <button class="convert-btn" onclick="convert()">
+                        <i class="fas fa-exchange-alt"></i> Convert
+                    </button>
+                </div>
+
+                <div class="conversion-results">
+                    <div class="loading" id="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Converting...
+                    </div>
+                    <div class="result" id="result"></div>
+                    <div class="currency-info" id="currencyInfo"></div>
+                </div>
+                
+                <div class="conversion-history" id="history"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About InfiniSolve</h3>
+                <p>Your trusted website for all mathematical calculations. Making complex calculations simple and
+                    accessible for everyone.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="basiccal.html">Basic Calculator</a></li>
+                    <li><a href="scientifical.html">Scientific Calculator</a></li>
+                    <li><a href="equatcal.html">Equation Evaluator</a></li>
+                    <li><a href="unitconvertor.html">Unit Converter</a></li>
+                    <li><a href="bank.html">Banking Utility</a></li>
+                    <li><a href="medical_calculator.html">Medical Utility</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> support@infinisolve.com</li>
+                    <li><i class="fas fa-phone"></i> 0000000000</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Dypcoe, Akurdi, Pune</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 InfiniSolve. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of
+                    Use</a></p>
+        </div>
+    </footer>
+
+    <script src="conversionData.js"></script>
+    <script src="conversionLogic.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

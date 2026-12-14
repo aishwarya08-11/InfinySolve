@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>InfiniSolve - Multi Utility Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #13133e;
+            --secondary-color: #535da9;
+            --accent-color: #615dbe;
+            --gradient-color: #7e98d2;
+            --text-color: #010915;
+            --text-light: #4a5568;
+            --background-light: #f7fbfc;
+            --border-color: #e2e8f0;
+            --error-color: #e53e3e;
+            --success-color: #48bb78;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(white, #7e98d2);
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--primary-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            height: 75px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 100px;
+            width: auto;
+        }
+
+        .nav-title {
+            flex: 1;
+            text-align: center;
+        }
+
+        .heading {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            margin: 0;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .butt {
+            background: transparent;
+            color: white;
+            border: none;
+            font-size: 15px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            transition: 0.2s ease-in;
+            height: 35px;
+            width: 100px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .butt:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        /* Slogan Styles */
+        .slogan {
+            width: 100%;
+            padding: 30px 20px;
+            margin-top: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .slogan i {
+            font-weight: bolder;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            font-size: 20px;
+            color: var(--accent-color);
+            line-height: 1.5;
+        }
+
+        /* Main Content */
+        main {
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .choose {
+            text-align: center;
+            font-size: 36px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            color: var(--primary-color);
+            margin: 30px 0;
+            letter-spacing: 2px;
+        }
+
+        /* Calculator Grid */
+        .tabs {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-color) #f1f1f1;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tabs::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .tabs::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .tabs::-webkit-scrollbar-thumb {
+            background-color: var(--accent-color);
+            border-radius: 10px;
+        }
+
+        .tab {
+            flex: 0 0 180px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tab:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab button {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .tab button:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        .tab img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* Summary Section */
+        .summary {
+            margin-top: 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .topic {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .topic:hover {
+            transform: translateY(-5px);
+        }
+
+        .leftimg, .rightimg {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .rightimg {
+            flex-direction: row-reverse;
+        }
+
+        .topic img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 0 20px;
+        }
+
+        .description {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .description h1 {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        .description p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-section p {
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 992px) {
+            .heading {
+                font-size: 20px;
+            }
+            
+            .choose {
+                font-size: 30px;
+            }
+            
+            .topic {
+                padding: 15px;
+            }
+            
+            .topic img {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .description h1 {
+                font-size: 22px;
+            }
+            
+            .description p {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 75px;
+                right: -300px;
+                width: 300px;
+                height: calc(100vh - 75px);
+                background-color: var(--primary-color);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+                transition: right 0.3s ease;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .heading {
+                font-size: 18px;
+            }
+            
+            .nav-title {
+                text-align: left;
+            }
+            
+            .slogan {
+                padding: 20px 15px;
+            }
+            
+            .slogan i {
+                font-size: 16px;
+            }
+            
+            .topic {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            .leftimg, .rightimg {
+                flex-direction: column;
+            }
+            
+            .topic img {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .footer-section {
+                width: 100%;
+            }
+            
+            .tabs {
+                padding: 15px 5px;
+                gap: 15px;
+            }
+            
+            .tab {
+                flex: 0 0 150px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-container {
+                height: 60px;
+            }
+            
+            .nav-menu {
+                top: 60px;
+                height: calc(100vh - 60px);
+            }
+            
+            .logo {
+                height: 40px;
+            }
+            
+            .heading {
+                font-size: 16px;
+            }
+            
+            .slogan {
+                margin-top: 65px;
+                font-size: 14px;
+            }
+            
+            .choose {
+                font-size: 24px;
+            }
+            
+            .tabs {
+                padding: 10px 5px;
+                gap: 10px;
+            }
+            
+            .tab {
+                flex: 0 0 140px;
+            }
+            
+            .tab img {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .name {
+                font-size: 14px;
+            }
+            
+            .description h1 {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+            
+            .description p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img class="logo" src="tlogo1.png" alt="InfiniSolve Logo">
+            </a>
+            <div class="nav-title">
+                <h1 class="heading">InfiniSolve - Multi Utility Calculator</h1>
+            </div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="nav-menu">
+                <div class="dropdown">
+                    <button class="butt" id="mathToolsBtn">Math tools</button>
+                    <div class="dropdown-content" id="mathDropdown">
+                        <a href="basiccal.html">Basic Calculator</a>
+                        <a href="scientifical.html">Scientific Calculator</a>
+                        <a href="equatcal.html">Equation Evaluator</a>
+                        <a href="unitconvertor.html">Unit Conversion</a>
+                        <a href="bank.html">Bank Utility</a>
+                        <a href="medical_calculator.html">Medical Utility</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="slogan">
+            <i>"Your one-stop shop for all things math;<br>Empowering you to be a math whizz"</i>
+        </div>
+
+        <h1 class="choose">CHOOSE YOUR CALCULATOR</h1>
+        
+        <div class="tabs">
+            <a href="basiccal.html" class="tab">
+                <button>
+                    <img src="basiccalphoto.jpg" alt="Basic Calculator">
+                    <div class="name">Basic operation</div>
+                </button>
+            </a>
+            <a href="scientifical.html" class="tab">
+                <button>
+                    <img src="scientific.jpg" alt="Scientific Calculator">
+                    <div class="name">Scientific</div>
+                </button>
+            </a>
+            <a href="equatcal.html" class="tab">
+                <button>
+                    <img src="eq.png" alt="Equation Evaluator">
+                    <div class="name">Equation evaluator</div>
+                </button>
+            </a>
+            <a href="unitconvertor.html" class="tab">
+                <button>
+                    <img src="convert-icon-.png" alt="Unit Converter">
+                    <div class="name">Unit convertor</div>
+                </button>
+            </a>
+            <a href="bank.html" class="tab">
+                <button>
+                    <img src="bank.png" alt="Bank Utility">
+                    <div class="name">Bank utility</div>
+                </button>
+            </a>
+            <a href="medical_calculator.html" class="tab">
+                <button>
+                    <img src="me.jpg" alt="Medical Utility">
+                    <div class="name">Medical Utility</div>
+                </button>
+            </a>
+        </div>
+        
+        <div class="summary">
+            <div class="topic leftimg">
+                <img src="basiccalphoto.jpg" alt="Basic Calculator">
+                <div class="description">
+                    <h1>Basic operation</h1>
+                    <p>Perfect for everyday calculations. Perform addition, subtraction, multiplication, and division
+                        with ease. Includes percentage calculations and memory functions for quick computations.</p>
+                </div>
+            </div>
+            <div class="topic rightimg">
+                <img src="scientific.jpg" alt="Scientific Calculator">
+                <div class="description">
+                    <h1>Scientific</h1>
+                    <p>Advanced calculator for complex mathematical operations. Features trigonometric functions,
+                        logarithms, exponentials, and scientific notation. Ideal for students and professionals in science and
+                        engineering.</p>
+                </div>
+            </div>
+            <div class="topic leftimg">
+                <img src="eq.png" alt="Equation Evaluator">
+                <div class="description">
+                    <h1>Equation evaluator</h1>
+                    <p>Solve complex equations and systems of equations. Handles linear, quadratic, and polynomial
+                        equations. Step-by-step solutions help understand the solving process.</p>
+                </div>
+            </div>
+            <div class="topic rightimg">
+                <img src="convert-icon-.png" alt="Unit Converter">
+                <div class="description">
+                    <h1>Unit convertor</h1>
+                    <p>Convert between different units of measurement including length, weight, temperature, and more.
+                        Precise conversions for both metric and imperial units.</p>
+                </div>
+            </div>
+            <div class="topic leftimg">
+                <img src="bank.png" alt="Bank Utility">
+                <div class="description">
+                    <h1>Bank utility</h1>
+                    <p>Calculate interest rates, EMIs, loans, and mortgage payments. Helpful tools for financial
+                        planning and investment calculations.</p>
+                </div>
+            </div>
+            <div class="topic rightimg">
+                <img src="me.jpg" alt="Medical Utility">
+                <div class="description">
+                    <h1>Medical utility</h1>
+                    <p>Essential medical calculations including BMI, drug dosage, and vital signs conversion.
+                        Useful for healthcare professionals and personal health monitoring.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About InfiniSolve</h3>
+                <p>Your trusted website for all mathematical calculations. Making complex calculations simple and
+                    accessible for everyone.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="basiccal.html">Basic Calculator</a></li>
+                    <li><a href="scientifical.html">Scientific Calculator</a></li>
+                    <li><a href="equatcal.html">Equation Evaluator</a></li>
+                    <li><a href="unitconvertor.html">Unit Converter</a></li>
+                    <li><a href="bank.html">Banking Utility</a></li>
+                    <li><a href="medical_calculator.html">Medical Utility</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> support@infinisolve.com</li>
+                    <li><i class="fas fa-phone"></i> 0000000000</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Dypcoe, Akurdi, Pune</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 InfiniSolve. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mathToolsBtn = document.getElementById('mathToolsBtn');
+            const mathDropdown = document.getElementById('mathDropdown');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            // Toggle dropdown when Math tools button is clicked
+            mathToolsBtn.addEventListener('click', function(event) {
+                event.stopPropagation();
+                mathDropdown.classList.toggle('show');
+            });
+            
+            // Toggle mobile menu
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.matches('#mathToolsBtn')) {
+                    if (mathDropdown.classList.contains('show')) {
+                        mathDropdown.classList.remove('show');
+                    }
+                }
+                
+                if (navMenu.classList.contains('active') && 
+                    !navMenu.contains(event.target) && 
+                    !menuToggle.contains(event.target)) {
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

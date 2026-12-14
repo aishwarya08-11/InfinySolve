@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Utility</title>
+    <link rel="stylesheet" href="bacalstyles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: rgb(19, 19, 62);
+            --accent-color: rgb(67, 0, 126);
+            --gradient-color: #7e98d2;
+            --text-light: rgb(255, 255, 255);
+            --shadow: 0 6px 8px rgba(0, 0, 0, 0.5);
+            --hover-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            position: relative;
+            background: linear-gradient(white, var(--gradient-color));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 15px 35px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 700px;
+            margin: 10px auto;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            left: 0;
+            transform: none;
+        }
+
+        .container:hover {
+            transform: scale(1.02);
+            box-shadow: var(--hover-shadow);
+        }
+
+        h1 {
+            color: #020c19;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .calculator-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 2px solid var(--gradient-color);
+            border-radius: 13px;
+        }
+
+        .calculator-section h2 {
+            color: #050413;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #010407;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--gradient-color);
+            border-radius: 13px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 5px rgba(67, 0, 126, 0.3);
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 13px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.2s ease-in;
+            font-family: 'Gill Sans', sans-serif;
+        }
+
+        button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 13px;
+            border: 2px solid var(--gradient-color);
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result h3 {
+            color: var(--accent-color);
+            font-family: 'Gill Sans', sans-serif;
+        }
+
+        .result p {
+            color: var(--primary-color);
+            font-family: 'Lucida Sans', sans-serif;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 13px;
+            cursor: pointer;
+            font-weight: 500;
+            color: white;
+        }
+
+        .tab.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        footer {
+            background-color: rgb(19, 19, 62);
+            border-top: 50px solid #7e98d2;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+            min-height: 220px;
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            margin-right: calc(-50vw + 50%);
+            position: relative;
+            left: 50%;
+            right: 50%;
+            transform: translateX(-50%);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 10px;
+            gap: 5px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin: 5px;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 10px;
+            font-family: 'Gill Sans', sans-serif;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 5px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #7e98d2;
+        }
+
+        .social-links a {
+            color: white;
+            margin-right: 15px;
+            font-size: 20px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #7e98d2;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom a:hover {
+            color: #7e98d2;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 1200px) {
+            .container {
+                margin: 20px;
+                padding: 30px;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1 1 calc(33.33% - 10px);
+                min-width: 150px;
+                margin-bottom: 10px;
+            }
+        }
+
+        @media screen and (max-width: 900px) {
+            .nav {
+                width: 70vw;
+            }
+            
+            .heading {
+                font-size: 16px;
+            }
+            
+            .logo {
+                width: 150px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            h1 {
+                font-size: 24px;
+                margin-bottom: 40px;
+            }
+            
+            .calculator-section {
+                padding: 15px;
+            }
+            
+            .tab {
+                flex: 1 1 calc(50% - 10px);
+            }
+            
+            .footer-section {
+                flex: 1 1 calc(50% - 10px);
+                min-width: 200px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .tab {
+                flex: 1 1 100%;
+            }
+            
+            input, select, button {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .footer-section {
+                flex: 1 1 100%;
+            }
+            
+            .social-links a {
+                font-size: 18px;
+                margin-right: 10px;
+            }
+        }
+
+        @media screen and (max-width: 320px) {
+            h1 {
+                font-size: 20px;
+                margin-bottom: 30px;
+            }
+            
+            .calculator-section h2 {
+                font-size: 1em;
+            }
+            
+            .result {
+                padding: 15px;
+            }
+        }
+
+        /* Add touch-friendly improvements for mobile */
+        @media (hover: none) {
+            input, select, button {
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+            
+            .tab, button {
+                padding: 12px 16px;
+            }
+        }
+
+        /* Add viewport-height related fix */
+        @media screen and (max-height: 700px) {
+            .calculator-container {
+                margin: 10px 20px;
+            }
+        }
+
+        /* Add new header styles */
+        .header {
+            background: var(--primary-color);
+            width: 100%;
+            padding: 18.15px 0;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .header-logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .header-nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .header-nav a:hover {
+            color: var(--gradient-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="navbar">
+                <ul class="nav">
+                    <li><img class="logo" src="tlogo1.png" width="800px" height="400"></li>
+                    <li class="heading">
+                        InfiniSolve - Medical Calculator
+                    </li>
+                    <li class="space">
+                        <div class="dropdown">
+                            <button class="butt" id="mathToolsBtn">Math tools</button>
+                            <div class="dropdown-content" id="mathDropdown">
+                                <a href="basiccal.html">Basic Calculator</a>
+                                <a href="scientifical.html">Scientific Calculator</a>
+                                <a href="equatcal.html">Equation Evaluator</a>
+                                <a href="unitconvertor.html">Unit Conversion</a>
+                                <a href="bank.html">Bank Utility</a>
+                                <a href="medical_calculator.html">Medical Utility</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="slogan">
+        <i>"Medical calculations made simple"</i>
+    </div>
+
+    <div class="container">
+        <h1>Medical Calculator</h1>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showCalculator('bmi')">BMI Calculator</button>
+            <button class="tab" onclick="showCalculator('bsa')">BSA Calculator</button>
+            <button class="tab" onclick="showCalculator('calcium')">Corrected Calcium</button>
+            <button class="tab" onclick="showCalculator('ibw')">Ideal Body Weight</button>
+            <button class="tab" onclick="showCalculator('fluid')">Maintenance Fluid</button>
+        </div>
+
+        <!-- BMI Calculator -->
+        <div id="bmi" class="calculator-section">
+            <h2>Body Mass Index (BMI) Calculator</h2>
+            <div class="input-group">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" placeholder="Enter weight in kg">
+            </div>
+            <div class="input-group">
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" placeholder="Enter height in cm">
+            </div>
+            <button onclick="calculateBMI()">Calculate BMI</button>
+            <div id="bmiResult" class="result">
+                <h3>Your BMI Result</h3>
+                <p id="bmiValue"></p>
+                <p id="bmiCategory"></p>
+            </div>
+        </div>
+
+        <!-- BSA Calculator -->
+        <div id="bsa" class="calculator-section" style="display: none;">
+            <h2>Body Surface Area (BSA) Calculator</h2>
+            <div class="input-group">
+                <label for="bsaWeight">Weight (kg)</label>
+                <input type="number" id="bsaWeight" placeholder="Enter weight in kg">
+            </div>
+            <div class="input-group">
+                <label for="bsaHeight">Height (cm)</label>
+                <input type="number" id="bsaHeight" placeholder="Enter height in cm">
+            </div>
+            <button onclick="calculateBSA()">Calculate BSA</button>
+            <div id="bsaResult" class="result">
+                <h3>Your BSA Result</h3>
+                <p id="bsaValue"></p>
+            </div>
+        </div>
+
+        <!-- Corrected Calcium Calculator -->
+        <div id="calcium" class="calculator-section" style="display: none;">
+            <h2>Corrected Calcium Calculator</h2>
+            <div class="input-group">
+                <label for="calcium">Calcium (mg/dL)</label>
+                <input type="number" id="calcium" placeholder="Enter calcium level">
+            </div>
+            <div class="input-group">
+                <label for="albumin">Albumin (g/dL)</label>
+                <input type="number" id="albumin" placeholder="Enter albumin level">
+            </div>
+            <button onclick="calculateCorrectedCalcium()">Calculate Corrected Calcium</button>
+            <div id="calciumResult" class="result">
+                <h3>Your Corrected Calcium Result</h3>
+                <p id="calciumValue"></p>
+            </div>
+        </div>
+
+        <!-- Ideal Body Weight Calculator -->
+        <div id="ibw" class="calculator-section" style="display: none;">
+            <h2>Ideal Body Weight Calculator</h2>
+            <div class="input-group">
+                <label for="ibwHeight">Height (cm)</label>
+                <input type="number" id="ibwHeight" placeholder="Enter height in cm">
+            </div>
+            <div class="input-group">
+                <label for="ibwGender">Gender</label>
+                <select id="ibwGender" style="width: 100%; padding: 8px 12px; border: 1px solid #bdc3c7; border-radius: 5px;">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+            <button onclick="calculateIBW()">Calculate Ideal Body Weight</button>
+            <div id="ibwResult" class="result">
+                <h3>Your Ideal Body Weight Result</h3>
+                <p id="ibwValue"></p>
+            </div>
+        </div>
+
+        <!-- Maintenance Fluid Calculator -->
+        <div id="fluid" class="calculator-section" style="display: none;">
+            <h2>Maintenance Fluid Rate Calculator</h2>
+            <div class="input-group">
+                <label for="fluidWeight">Weight (kg)</label>
+                <input type="number" id="fluidWeight" placeholder="Enter weight in kg">
+            </div>
+            <button onclick="calculateMaintenanceFluid()">Calculate Maintenance Fluid</button>
+            <div id="fluidResult" class="result">
+                <h3>Your Maintenance Fluid Result</h3>
+                <p id="fluidValue"></p>
+                <p id="fluidBreakdown"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About InfiniSolve</h3>
+                <p>Your trusted companion for all mathematical calculations. Making complex calculations simple and accessible for everyone.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="basiccal.html">Basic Calculator</a></li>
+                    <li><a href="scientifical.html">Scientific Calculator</a></li>
+                    <li><a href="equatcal.html">Equation Evaluator</a></li>
+                    <li><a href="unitconvertor.html">Unit Converter</a></li>
+                    <li><a href="bank.html">Banking Utility</a></li>
+                    <li><a href="medical_calculator.html">Medical Utility</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> support@infinisolve.com</li>
+                    <li><i class="fas fa-phone"></i> 0000000000</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Dypcoe,akurdi,Pune</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 InfiniSolve. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+        </div>
+    </footer>
+
+    <script>
+        function showCalculator(calculator) {
+            // Hide all calculators
+            document.querySelectorAll('.calculator-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected calculator
+            document.getElementById(calculator).style.display = 'block';
+            
+            // Update active tab
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100; // Convert to meters
+            
+            if (weight && height) {
+                const bmi = weight / (height * height);
+                const result = document.getElementById('bmiResult');
+                const bmiValue = document.getElementById('bmiValue');
+                const bmiCategory = document.getElementById('bmiCategory');
+                
+                bmiValue.textContent = `BMI: ${bmi.toFixed(1)}`;
+                
+                let category = '';
+                if (bmi < 18.5) category = 'Underweight';
+                else if (bmi < 25) category = 'Normal weight';
+                else if (bmi < 30) category = 'Overweight';
+                else category = 'Obese';
+                
+                bmiCategory.textContent = `Category: ${category}`;
+                result.classList.add('show');
+            }
+        }
+
+        function calculateBSA() {
+            const weight = parseFloat(document.getElementById('bsaWeight').value);
+            const height = parseFloat(document.getElementById('bsaHeight').value);
+            
+            if (weight && height) {
+                // Using Mosteller formula
+                const bsa = Math.sqrt((weight * height) / 3600);
+                const result = document.getElementById('bsaResult');
+                const bsaValue = document.getElementById('bsaValue');
+                
+                bsaValue.textContent = `BSA: ${bsa.toFixed(2)} m²`;
+                result.classList.add('show');
+            }
+        }
+
+        function calculateCorrectedCalcium() {
+            const calcium = parseFloat(document.getElementById('calcium').value);
+            const albumin = parseFloat(document.getElementById('albumin').value);
+            
+            if (calcium && albumin) {
+                const correctedCalcium = calcium + 0.8 * (4 - albumin);
+                const result = document.getElementById('calciumResult');
+                const calciumValue = document.getElementById('calciumValue');
+                
+                calciumValue.textContent = `Corrected Calcium: ${correctedCalcium.toFixed(1)} mg/dL`;
+                result.classList.add('show');
+            }
+        }
+
+        function calculateIBW() {
+            const height = parseFloat(document.getElementById('ibwHeight').value);
+            const gender = document.getElementById('ibwGender').value;
+            
+            if (height) {
+                let ibw;
+                if (gender === 'male') {
+                    ibw = 50 + 2.3 * ((height - 152.4) / 2.54);
+                } else {
+                    ibw = 45.5 + 2.3 * ((height - 152.4) / 2.54);
+                }
+                
+                const result = document.getElementById('ibwResult');
+                const ibwValue = document.getElementById('ibwValue');
+                
+                ibwValue.textContent = `Ideal Body Weight: ${ibw.toFixed(1)} kg`;
+                result.classList.add('show');
+            }
+        }
+
+        function calculateMaintenanceFluid() {
+            const weight = parseFloat(document.getElementById('fluidWeight').value);
+            
+            if (weight) {
+                let hourlyRate;
+                let dailyRate;
+                
+                if (weight <= 10) {
+                    hourlyRate = weight * 4;
+                } else if (weight <= 20) {
+                    hourlyRate = 40 + (weight - 10) * 2;
+                } else {
+                    hourlyRate = 60 + (weight - 20);
+                }
+                
+                dailyRate = hourlyRate * 24;
+                
+                const result = document.getElementById('fluidResult');
+                const fluidValue = document.getElementById('fluidValue');
+                const fluidBreakdown = document.getElementById('fluidBreakdown');
+                
+                fluidValue.textContent = `Maintenance Fluid Rate: ${hourlyRate.toFixed(1)} mL/hr`;
+                fluidBreakdown.textContent = `Daily Total: ${dailyRate.toFixed(1)} mL/day`;
+                result.classList.add('show');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const mathToolsBtn = document.getElementById('mathToolsBtn');
+            const mathDropdown = document.getElementById('mathDropdown');
+            
+            // Toggle dropdown when Math tools button is clicked
+            mathToolsBtn.addEventListener('click', function(event) {
+                event.stopPropagation();
+                mathDropdown.classList.toggle('show');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.matches('#mathToolsBtn')) {
+                    if (mathDropdown.classList.contains('show')) {
+                        mathDropdown.classList.remove('show');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

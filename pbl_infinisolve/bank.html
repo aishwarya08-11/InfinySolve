@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfiniSolve - Banking Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #13133e;
+            --secondary-color: #535da9;
+            --accent-color: #615dbe;
+            --gradient-color: #7e98d2;
+            --text-color: #010915;
+            --text-light: #4a5568;
+            --background-light: #f7fbfc;
+            --border-color: #e2e8f0;
+            --error-color: #e53e3e;
+            --success-color: #48bb78;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(white, rgb(166, 166, 242));
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--primary-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            height: 75px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-title {
+            flex: 1;
+            text-align: center;
+        }
+
+        .heading {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            margin: 0;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .butt {
+            background: transparent;
+            color: white;
+            border: none;
+            font-size: 15px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            transition: 0.2s ease-in;
+            height: 35px;
+            width: 100px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .butt:hover {
+            background-color: rgb(249, 253, 255);
+            color: rgb(0, 0, 0);
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Slogan Styles */
+        .slogan {
+            width: 100%;
+            padding: 30px 20px;
+            margin-top: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .slogan i {
+            font-weight: bolder;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            font-size: 20px;
+            color: var(--accent-color);
+            line-height: 1.5;
+        }
+
+        /* Main Content Styles */
+        main {
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .calculator-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .calculator-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .calculator-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .select-calculation {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .select-calculation:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(83, 93, 169, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .result {
+            padding: 20px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: var(--background-light);
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-label {
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .result-value {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .calculation-form {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-section p {
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 992px) {
+            .heading {
+                font-size: 20px;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+            
+            .calculator-container {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 75px;
+                right: -300px;
+                width: 300px;
+                height: calc(100vh - 75px);
+                background-color: var(--primary-color);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+                transition: right 0.3s ease;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .heading {
+                font-size: 18px;
+            }
+            
+            .nav-title {
+                text-align: left;
+            }
+            
+            .slogan {
+                padding: 20px 15px;
+            }
+            
+            .slogan i {
+                font-size: 16px;
+            }
+            
+            .calculator-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .footer-section {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-container {
+                height: 60px;
+            }
+            
+            .nav-menu {
+                top: 60px;
+                height: calc(100vh - 60px);
+            }
+            
+            .logo {
+                height: 40px;
+            }
+            
+            .heading {
+                font-size: 16px;
+            }
+            
+            .slogan {
+                margin-top: 65px;
+            }
+            
+            .calculator-card {
+                padding: 0;
+            }
+            
+            .calculator-body {
+                padding: 15px;
+            }
+            
+            main {
+                padding: 15px 10px;
+            }
+            
+            .form-group input, 
+            .form-group select, 
+            .select-calculation {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .btn {
+                padding: 12px 16px;
+            }
+            
+            .result-item {
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+
+        .result-item.success {
+            background-color: rgba(72, 187, 120, 0.1);
+            border-color: var(--success-color);
+        }
+
+        .result-item.success .result-value {
+            color: var(--success-color);
+        }
+
+        .result-item.error {
+            background-color: rgba(229, 62, 62, 0.1);
+            border-color: var(--error-color);
+        }
+
+        .result-item.error .result-value {
+            color: var(--error-color);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img class="logo" src="tlogo1.png" alt="InfiniSolve Logo">
+            </a>
+            <div class="nav-title">
+                <h1 class="heading">InfiniSolve - Banking Calculator</h1>
+            </div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="nav-menu">
+                <div class="dropdown">
+                    <button class="butt" id="mathToolsBtn">Math tools</button>
+                    <div class="dropdown-content" id="mathDropdown">
+                        <a href="basiccal.html">Basic Calculator</a>
+                        <a href="scientifical.html">Scientific Calculator</a>
+                        <a href="equatcal.html">Equation Evaluator</a>
+                        <a href="unitconvertor.html">Unit Conversion</a>
+                        <a href="bank.html">Bank Utility</a>
+                        <a href="medical_calculator.html">Medical Utility</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="slogan">
+        <i>"Smart Banking Calculations Are Done Here"</i>
+    </div>
+    
+    <main>
+        <div class="calculator-container">
+            <div class="calculator-card input-section">
+                <div class="card-header">
+                    <h2>Banking Calculator</h2>
+                </div>
+                <div class="calculator-body">
+                    <div class="form-group">
+                        <label for="calculationType">Select Calculation Type</label>
+                        <select id="calculationType" class="select-calculation" onchange="showCalculationForm()">
+                            <option value="">Select Calculation Type</option>
+                            <option value="si">Simple Interest</option>
+                            <option value="ci">Compound Interest</option>
+                            <option value="pl">Profit/Loss</option>
+                            <option value="emi">EMI Calculator</option>
+                            <option value="rd">Recurring Deposit</option>
+                            <option value="fd">Fixed Deposit</option>
+                            <option value="rpc">Regular Payment Calculator</option>
+                            <option value="apr">APR Calculator</option>
+                            <option value="npv">NPV Calculator</option>
+                        </select>
+                    </div>
+                    
+                    <div id="form-container">
+                        <!-- Dynamic form will be inserted here -->
+                    </div>
+            
+                    <button class="btn" onclick="calculate()">Calculate</button>
+                </div>
+            </div>
+    
+            <div class="calculator-card output-section">
+                <div class="card-header">
+                    <h2>Result</h2>
+                </div>
+                <div class="result">
+                    <div id="solution">Select calculation type and enter values</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About InfiniSolve</h3>
+                <p>Your trusted website for all mathematical calculations. Making complex calculations simple and
+                    accessible for everyone.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="basiccal.html">Basic Calculator</a></li>
+                    <li><a href="scientifical.html">Scientific Calculator</a></li>
+                    <li><a href="equatcal.html">Equation Evaluator</a></li>
+                    <li><a href="unitconvertor.html">Unit Converter</a></li>
+                    <li><a href="bank.html">Banking Utility</a></li>
+                    <li><a href="medical_calculator.html">Medical Utility</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> support@infinisolve.com</li>
+                    <li><i class="fas fa-phone"></i> 0000000000</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Dypcoe, Akurdi, Pune</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 InfiniSolve. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Function to show the appropriate calculation form based on selection
+        function showCalculationForm() {
+            const calculationType = document.getElementById('calculationType').value;
+            const formContainer = document.getElementById('form-container');
+            
+            // Clear the form container
+            formContainer.innerHTML = '';
+
+            // Create new form based on selection
+            let formHTML = '';
+            switch (calculationType) {
+                case 'si':
+                    formHTML = `
+                        <div class="calculation-form active">
+                            <div class="form-group">
+                                <label for="principal">Principal Amount (₹)</label>
+                                <input type="number" id="principal" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rate">Rate of Interest (%)</label>
+                                <input type="number" id="rate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">Time (Years)</label>
+                                <input type="number" id="time" required>
+                            </div>
+                        </div>`;
+                    break;
+
+                case 'ci':
+                    formHTML = `
+                        <div class="calculation-form active">
+                            <div class="form-group">
+                                <label for="principal">Principal Amount (₹)</label>
+                                <input type="number" id="principal" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rate">Rate of Interest (%)</label>
+                                <input type="number" id="rate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">Time (Years)</label>
+                                <input type="number" id="time" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="frequency">Compound Frequency</label>
+                                <select id="frequency">
+                                    <option value="1">Annually</option>
+                                    <option value="2">Semi-annually</option>
+                                    <option value="4">Quarterly</option>
+                                    <option value="12">Monthly</option>
+                                </select>
+                            </div>
+                        </div>`;
+                    break;
+
+                case 'pl':
+                    formHTML = `
+                        <div class="calculation-form active">
+                            <div class="form-group">
+                                <label for="costPrice">Cost Price (₹)</label>
+                                <input type="number" id="costPrice" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sellingPrice">Selling Price (₹)</label>
+                                <input type="number" id="sellingPrice" required>
+                            </div>
+                        </div>`;
+                    break;
+
+                case 'emi':
+                    formHTML = `
+                        <div class="calculation-form active">
+                            <div class="form-group">
+                                <label for="loanAmount">Loan Amount (₹)</label>
+                                <input type="number" id="loanAmount" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="interestRate">Interest Rate (%)</label>
+                                <input type="number" id="interestRate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="loanTerm">Loan Term (Years)</label>
+                                <input type="number" id="loanTerm" required>
+                            </div>
+                        </div>`;
+                    break;
+
+                case 'rd':
+                    formHTML = `
+                        <div class="calculation-form active">
+                            <div class="form-group">
+                                <label for="monthlyInvestment">Monthly Investment (₹)</label>
+                                <input type="number" id="monthlyInvestment" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rdRate">Interest Rate (%)</label>
+                                <input type="number" id="rdRate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rdTime">Time Period (Years)</label>
+                                <input type="number" id="rdTime" required>
+                            </div>
+                        </div>`;
+                    break;
+
+                case 'fd':
+                    formHTML = `
+                        <div class="calculation-form active">
+                            <div class="form-group">
+                                <label for="fdAmount">Principal Amount (₹)</label>
+                                <input type="number" id="fdAmount" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fdRate">Interest Rate (%)</label>
+                                <input type="number" id="fdRate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fdTime">Time Period (Years)</label>
+                                <input type="number" id="fdTime" required>
+                            </div>
+                        </div>`;
+                    break;
+                            
+                case 'rpc':
+                    formHTML = `
+                        <div class="calculation-form active">
+                            <div class="form-group">
+                                <label for="targetAmount">Target Amount (₹)</label>
+                                <input type="number" id="targetAmount" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rpcRate">Annual Interest Rate (%)</label>
+                                <input type="number" id="rpcRate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rpcTime">Time Period (Years)</label>
+                                <input type="number" id="rpcTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="paymentFrequency">Payment Frequency</label>
+                                <select id="paymentFrequency">
+                                    <option value="12">Monthly</option>
+                                    <option value="4">Quarterly</option>
+                                    <option value="2">Semi-annually</option>
+                                    <option value="1">Annually</option>
+                                </select>
+                            </div>
+                        </div>`;
+                    break;
+
+                case 'apr':
+                    formHTML = `
+                        <div class="calculation-form active">
+                            <div class="form-group">
+                                <label for="aprLoanAmount">Loan Amount (₹)</label>
+                                <input type="number" id="aprLoanAmount" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="aprTerm">Loan Term (Years)</label>
+                                <input type="number" id="aprTerm" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="aprRate">Interest Rate (%)</label>
+                                <input type="number" id="aprRate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="aprFees">Additional Fees (₹)</label>
+                                <input type="number" id="aprFees" required>
+                            </div>
+                        </div>`;
+                    break;
+
+                case 'npv':
+                    formHTML = `
+                        <div class="calculation-form active">
+                            <div class="form-group">
+                                <label for="initialInvestment">Initial Investment (₹)</label>
+                                <input type="number" id="initialInvestment" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="discountRate">Discount Rate (%)</label>
+                                <input type="number" id="discountRate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cashFlows">Cash Flows (comma-separated) (₹)</label>
+                                <input type="text" id="cashFlows" placeholder="e.g., 1000,2000,3000" required>
+                            </div>
+                        </div>`;
+                    break;
+            }
+
+            // Add the form HTML to the container
+            formContainer.innerHTML = formHTML;
+        }
+
+        // Main calculation function
+        function calculate() {
+            const calculationType = document.getElementById('calculationType').value;
+            let result = '';
+
+            switch (calculationType) {
+                case 'si':
+                    const p = parseFloat(document.getElementById('principal').value);
+                    const r = parseFloat(document.getElementById('rate').value);
+                    const t = parseFloat(document.getElementById('time').value);
+                    const si = (p * r * t) / 100;
+                    const totalAmount = p + si;
+                    result = `<div class="result-item">
+                                <span class="result-label">Simple Interest:</span>
+                                <span class="result-value">₹${si.toFixed(2)}</span>
+                              </div>
+                              <div class="result-item">
+                                <span class="result-label">Total Amount:</span>
+                                <span class="result-value">₹${totalAmount.toFixed(2)}</span>
+                              </div>`;
+                    break;
+
+                case 'ci':
+                    const principal = parseFloat(document.getElementById('principal').value);
+                    const rate = parseFloat(document.getElementById('rate').value);
+                    const time = parseFloat(document.getElementById('time').value);
+                    const freq = parseFloat(document.getElementById('frequency').value);
+                    const amount = principal * Math.pow(1 + (rate/100)/freq, freq * time);
+                    const ci = amount - principal;
+                    result = `<div class="result-item">
+                                <span class="result-label">Compound Interest:</span>
+                                <span class="result-value">₹${ci.toFixed(2)}</span>
+                              </div>
+                              <div class="result-item">
+                                <span class="result-label">Total Amount:</span>
+                                <span class="result-value">₹${amount.toFixed(2)}</span>
+                              </div>`;
+                    break;
+
+                case 'pl':
+                    const cp = parseFloat(document.getElementById('costPrice').value);
+                    const sp = parseFloat(document.getElementById('sellingPrice').value);
+                    const diff = sp - cp;
+                    const percentage = (Math.abs(diff) / cp) * 100;
+                    if (diff > 0) {
+                        result = `<div class="result-item">
+                                    <span class="result-label">Profit:</span>
+                                    <span class="result-value">₹${diff.toFixed(2)}</span>
+                                  </div>
+                                  <div class="result-item">
+                                    <span class="result-label">Profit Percentage:</span>
+                                    <span class="result-value">${percentage.toFixed(2)}%</span>
+                                  </div>`;
+                    } else if (diff < 0) {
+                        result = `<div class="result-item">
+                                    <span class="result-label">Loss:</span>
+                                    <span class="result-value">₹${Math.abs(diff).toFixed(2)}</span>
+                                  </div>
+                                  <div class="result-item">
+                                    <span class="result-label">Loss Percentage:</span>
+                                    <span class="result-value">${percentage.toFixed(2)}%</span>
+                                  </div>`;
+                    } else {
+                        result = `<div class="result-item">
+                                    <span class="result-value">No Profit No Loss</span>
+                                  </div>`;
+                    }
+                    break;
+
+                case 'emi':
+                    const loan = parseFloat(document.getElementById('loanAmount').value);
+                    const interest = parseFloat(document.getElementById('interestRate').value);
+                    const years = parseFloat(document.getElementById('loanTerm').value);
+                    const monthlyRate = interest / (12 * 100);
+                    const months = years * 12;
+                    const emi = loan * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
+                    const totalPayment = emi * months;
+                    const totalInterest = totalPayment - loan;
+                    result = `<div class="result-item">
+                                <span class="result-label">Monthly EMI:</span>
+                                <span class="result-value">₹${emi.toFixed(2)}</span>
+                              </div>
+                              <div class="result-item">
+                                <span class="result-label">Total Interest:</span>
+                                <span class="result-value">₹${totalInterest.toFixed(2)}</span>
+                              </div>
+                              <div class="result-item">
+                                <span class="result-label">Total Payment:</span>
+                                <span class="result-value">₹${totalPayment.toFixed(2)}</span>
+                              </div>`;
+                    break;
+
+                case 'rd':
+                    const monthly = parseFloat(document.getElementById('monthlyInvestment').value);
+                    const rdRate = parseFloat(document.getElementById('rdRate').value);
+                    const rdTime = parseFloat(document.getElementById('rdTime').value);
+                    const n = rdTime * 12;
+                    const monthlyInterestRate = rdRate / (12 * 100);
+                    const rdAmount = monthly * ((Math.pow(1 + monthlyInterestRate, n) - 1) / monthlyInterestRate);
+                    const rdInterest = rdAmount - (monthly * n);
+                    result = `<div class="result-item">
+                                <span class="result-label">Maturity Amount:</span>
+                                <span class="result-value">₹${rdAmount.toFixed(2)}</span>
+                              </div>
+                              <div class="result-item">
+                                <span class="result-label">Total Interest Earned:</span>
+                                <span class="result-value">₹${rdInterest.toFixed(2)}</span>
+                              </div>`;
+                    break;
+
+                case 'fd':
+                    const fdPrincipal = parseFloat(document.getElementById('fdAmount').value);
+                    const fdRate = parseFloat(document.getElementById('fdRate').value);
+                    const fdTime = parseFloat(document.getElementById('fdTime').value);
+                    const fdAmount = fdPrincipal * Math.pow(1 + fdRate/100, fdTime);
+                    const fdInterest = fdAmount - fdPrincipal;
+                    result = `<div class="result-item">
+                                <span class="result-label">Maturity Amount:</span>
+                                <span class="result-value">₹${fdAmount.toFixed(2)}</span>
+                              </div>
+                              <div class="result-item">
+                                <span class="result-label">Total Interest Earned:</span>
+                                <span class="result-value">₹${fdInterest.toFixed(2)}</span>
+                              </div>`;
+                    break;
+                    
+                case 'rpc':
+                    try {
+                        const targetAmount = parseFloat(document.getElementById('targetAmount').value);
+                        const rpcRate = parseFloat(document.getElementById('rpcRate').value);
+                        const rpcTime = parseFloat(document.getElementById('rpcTime').value);
+                        const payFreq = parseFloat(document.getElementById('paymentFrequency').value);
+
+                        if (!targetAmount || !rpcRate || !rpcTime || !payFreq) {
+                            throw new Error('Please fill in all fields with valid numbers');
+                        }
+
+                        if (targetAmount <= 0 || rpcRate <= 0 || rpcTime <= 0) {
+                            throw new Error('Please enter positive values');
+                        }
+
+                        // Calculate Regular Payment
+                        const rpcR = rpcRate / (100 * payFreq);
+                        const rpcN = rpcTime * payFreq;
+                        const payment = targetAmount * (rpcR) / (Math.pow(1 + rpcR, rpcN) - 1);
+                        const totalContribution = payment * rpcN;
+                        const totalInterest = targetAmount - totalContribution;
+
+                        result = `<div class="result-item">
+                                    <span class="result-label">Regular Payment Required:</span>
+                                    <span class="result-value">₹${payment.toFixed(2)}</span>
+                                  </div>
+                                  <div class="result-item">
+                                    <span class="result-label">Total Contributions:</span>
+                                    <span class="result-value">₹${totalContribution.toFixed(2)}</span>
+                                  </div>
+                                  <div class="result-item">
+                                    <span class="result-label">Total Interest Earned:</span>
+                                    <span class="result-value">₹${totalInterest.toFixed(2)}</span>
+                                  </div>`;
+                    } catch (error) {
+                        result = `<div class="result-item error">
+                                    <span class="result-value">${error.message}</span>
+                                  </div>`;
+                    }
+                    break;
+
+                case 'apr':
+                    try {
+                        const aprLoan = parseFloat(document.getElementById('aprLoanAmount').value);
+                        const aprTerm = parseFloat(document.getElementById('aprTerm').value);
+                        const aprRate = parseFloat(document.getElementById('aprRate').value);
+                        const aprFees = parseFloat(document.getElementById('aprFees').value);
+
+                        if (!aprLoan || !aprTerm || !aprRate || aprFees === undefined) {
+                            throw new Error('Please fill in all fields with valid numbers');
+                        }
+
+                        if (aprLoan <= 0 || aprTerm <= 0 || aprRate <= 0) {
+                            throw new Error('Please enter positive values for loan amount, term, and rate');
+                        }
+
+                        // Calculate APR
+                        const monthlyRate = aprRate / 1200;
+                        const numberOfPayments = aprTerm * 12;
+                        const monthlyPayment = (aprLoan * monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / 
+                                            (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+                        const totalCost = (monthlyPayment * numberOfPayments) + aprFees;
+                        const effectiveRate = ((Math.pow((totalCost / aprLoan), (1 / aprTerm)) - 1) * 100).toFixed(2);
+
+                        result = `<div class="result-item">
+                                    <span class="result-label">Monthly Payment:</span>
+                                    <span class="result-value">₹${monthlyPayment.toFixed(2)}</span>
+                                  </div>
+                                  <div class="result-item">
+                                    <span class="result-label">Total Cost:</span>
+                                    <span class="result-value">₹${totalCost.toFixed(2)}</span>
+                                  </div>
+                                  <div class="result-item">
+                                    <span class="result-label">APR:</span>
+                                    <span class="result-value">${effectiveRate}%</span>
+                                  </div>`;
+                    } catch (error) {
+                        result = `<div class="result-item error">
+                                    <span class="result-value">${error.message}</span>
+                                  </div>`;
+                    }
+                    break;
+
+                case 'npv':
+                    try {
+                        const initialInv = parseFloat(document.getElementById('initialInvestment').value);
+                        const discountRate = parseFloat(document.getElementById('discountRate').value);
+                        const cashFlowsStr = document.getElementById('cashFlows').value;
+                        
+                        if (!initialInv || !discountRate || !cashFlowsStr) {
+                            throw new Error('Please fill in all fields');
+                        }
+
+                        // Parse and validate cash flows
+                        const cashFlows = cashFlowsStr.split(',').map(str => {
+                            const num = parseFloat(str.trim());
+                            if (isNaN(num)) {
+                                throw new Error('Invalid cash flow value');
+                            }
+                            return num;
+                        });
+
+                        if (discountRate <= -100) {
+                            throw new Error('Discount rate must be greater than -100%');
+                        }
+
+                        // Calculate NPV
+                        const r = discountRate / 100;
+                        let npv = -initialInv;
+                        
+                        cashFlows.forEach((cf, index) => {
+                            npv += cf / Math.pow(1 + r, index + 1);
+                        });
+
+                        result = `<div class="result-item">
+                                    <span class="result-label">Net Present Value:</span>
+                                    <span class="result-value">₹${npv.toFixed(2)}</span>
+                                  </div>
+                                  <div class="result-item ${npv > 0 ? 'success' : 'error'}">
+                                    <span class="result-label">Project Status:</span>
+                                    <span class="result-value">${npv > 0 ? 'Profitable' : 'Not Profitable'}</span>
+                                  </div>`;
+                    } catch (error) {
+                        result = `<div class="result-item error">
+                                    <span class="result-value">${error.message}</span>
+                                  </div>`;
+                    }
+                    break;
+
+                default:
+                    result = `<div class="result-item">
+                                <span class="result-value">Please select a calculation type</span>
+                              </div>`;
+            }
+
+            document.getElementById('solution').innerHTML = result;
+        }
+
+        // Toggle mobile menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const mathToolsBtn = document.getElementById('mathToolsBtn');
+            const mathDropdown = document.getElementById('mathDropdown');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            // Toggle dropdown when Math tools button is clicked
+            mathToolsBtn.addEventListener('click', function(event) {
+                event.stopPropagation();
+                mathDropdown.classList.toggle('show');
+            });
+            
+            // Toggle mobile menu
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.matches('#mathToolsBtn')) {
+                    if (mathDropdown.classList.contains('show')) {
+                        mathDropdown.classList.remove('show');
+                    }
+                }
+                
+                if (navMenu.classList.contains('active') && 
+                    !navMenu.contains(event.target) && 
+                    !menuToggle.contains(event.target)) {
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
